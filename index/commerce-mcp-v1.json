@@ -1,9 +1,9 @@
 {
   "index_id": "commerce-mcp-v1",
   "generated_from": {
-    "run_id": "run-2026-11-09-1752-421f42c3",
+    "run_id": "run-2026-12-07-1301-421f42c3",
     "config_hash": "421f42c3823f034bd6fb7235d67e336eb1742ccd2b66aef244c46f76ec40099b",
-    "measured_at": "2026-11-09T17:55:21.637Z",
+    "measured_at": "2026-12-07T13:03:50.240Z",
     "harness_version": "0.1.7",
     "rubric": "mcp-server-quality@1.2.0",
     "tokenizer": {
@@ -27,8 +27,8 @@
   ],
   "reproducibility": {
     "compared": [
-      "run-2026-11-09-1749-421f42c3",
-      "run-2026-11-09-1752-421f42c3"
+      "run-2026-12-07-1259-421f42c3",
+      "run-2026-12-07-1301-421f42c3"
     ],
     "measured_in_both": 23,
     "byte_identical": 23,
@@ -40,16 +40,18 @@
     "measured": 23,
     "token_spread": {
       "min": 273,
-      "max": 47963,
-      "ratio": 175.7
+      "max": 48398,
+      "ratio": 177.3
     },
     "handshakes": {
-      "legacy": 19,
+      "legacy": 18,
       "none": 15,
-      "modern": 4
+      "modern": 5
     },
     "failures": {
-      "auth_required": 10,
+      "protocol_error": 1,
+      "auth_required": 8,
+      "rate_limited": 1,
       "no_handshake_response": 1,
       "not_an_mcp_endpoint": 2,
       "invalid_protocol_version": 2
@@ -78,14 +80,14 @@
       "implementation": "shopify-ucp",
       "protocol": "ucp",
       "endpoints": 3,
-      "probed": 3,
+      "probed": 2,
       "distinct_surfaces": 2,
       "handshake": "legacy",
       "protocol_version": "2025-11-25",
       "tools": "14–16",
-      "tokens": "44,294–47,963",
-      "tokens_input_only": "13,676–15,832",
-      "max_tokens": 47963,
+      "tokens": "44,729–48,398",
+      "tokens_input_only": "13,376–15,532",
+      "max_tokens": 48398,
       "heaviest_tool": "complete_checkout",
       "grade": "C",
       "uncapped_grade": "B",
@@ -95,7 +97,9 @@
         "median_tool_over_500",
         "description_length_out_of_band"
       ],
-      "failures": []
+      "failures": [
+        "protocol_error"
+      ]
     },
     {
       "implementation": "wix-ucp",
@@ -104,17 +108,15 @@
       "probed": 3,
       "distinct_surfaces": 1,
       "handshake": "legacy",
-      "protocol_version": "2025-03-26",
-      "tools": "8",
-      "tokens": "1,274",
-      "tokens_input_only": "1,274",
-      "max_tokens": 1274,
-      "heaviest_tool": "create_checkout",
+      "protocol_version": "2025-06-18",
+      "tools": "14",
+      "tokens": "4,172",
+      "tokens_input_only": "4,172",
+      "max_tokens": 4172,
+      "heaviest_tool": "update_checkout",
       "grade": "B",
       "uncapped_grade": "B",
-      "defect_ids": [
-        "untyped_params"
-      ],
+      "defect_ids": [],
       "failures": []
     },
     {
@@ -166,14 +168,15 @@
       "distinct_surfaces": 1,
       "handshake": "legacy",
       "protocol_version": "2025-06-18",
-      "tools": "12",
-      "tokens": "3,002",
-      "tokens_input_only": "3,002",
-      "max_tokens": 3002,
+      "tools": "16",
+      "tokens": "4,787",
+      "tokens_input_only": "4,787",
+      "max_tokens": 4787,
       "heaviest_tool": "create_checkout",
       "grade": "B",
       "uncapped_grade": "B",
       "defect_ids": [
+        "params_missing_description",
         "untyped_params"
       ],
       "failures": []
@@ -198,7 +201,7 @@
         "untyped_params"
       ],
       "failures": [
-        "auth_required"
+        "rate_limited"
       ]
     },
     {
@@ -372,9 +375,9 @@
       "handshake": "modern",
       "protocol_version": "2026-07-28",
       "tools": "22",
-      "tokens": "5,886",
-      "tokens_input_only": "5,886",
-      "max_tokens": 5886,
+      "tokens": "5,959",
+      "tokens_input_only": "5,959",
+      "max_tokens": 5959,
       "heaviest_tool": "update_my_application",
       "grade": "B",
       "uncapped_grade": "B",
@@ -413,9 +416,9 @@
       "handshake": "legacy",
       "protocol_version": "2025-11-25",
       "tools": "6",
-      "tokens": "1,981",
-      "tokens_input_only": "1,981",
-      "max_tokens": 1981,
+      "tokens": "2,008",
+      "tokens_input_only": "2,008",
+      "max_tokens": 2008,
       "heaviest_tool": "pap_quote_cart",
       "grade": "B",
       "uncapped_grade": "B",
@@ -428,18 +431,21 @@
       "implementation": "pap-bench:neutral-state",
       "protocol": "pap",
       "endpoints": 2,
-      "probed": 0,
-      "distinct_surfaces": 0,
-      "handshake": null,
-      "protocol_version": null,
-      "tools": "—",
-      "tokens": "—",
-      "tokens_input_only": "—",
-      "max_tokens": null,
-      "heaviest_tool": null,
-      "grade": null,
-      "uncapped_grade": null,
-      "defect_ids": [],
+      "probed": 1,
+      "distinct_surfaces": 1,
+      "handshake": "modern",
+      "protocol_version": "2026-07-28",
+      "tools": "11",
+      "tokens": "5,838",
+      "tokens_input_only": "5,025",
+      "max_tokens": 5838,
+      "heaviest_tool": "links",
+      "grade": "B",
+      "uncapped_grade": "B",
+      "defect_ids": [
+        "untyped_params",
+        "weak_namespacing"
+      ],
       "failures": [
         "auth_required"
       ]
@@ -632,9 +638,9 @@
       "protocol_version": "2025-11-25",
       "failure": null,
       "tools": 16,
-      "tool_definition_tokens": 47963,
-      "tool_definition_tokens_input_only": 15832,
-      "tool_surface_hash": "2758bb342cb8cfae",
+      "tool_definition_tokens": 48398,
+      "tool_definition_tokens_input_only": 15532,
+      "tool_surface_hash": "2841b05ad3de0b1c",
       "grade": "C",
       "uncapped_grade": "B",
       "defects": [
@@ -654,9 +660,9 @@
       "protocol_version": "2025-11-25",
       "failure": null,
       "tools": 14,
-      "tool_definition_tokens": 44294,
-      "tool_definition_tokens_input_only": 13676,
-      "tool_surface_hash": "fd800adccf48570c",
+      "tool_definition_tokens": 44729,
+      "tool_definition_tokens_input_only": 13376,
+      "tool_surface_hash": "55f8123b4e17e256",
       "grade": "C",
       "uncapped_grade": "B",
       "defects": [
@@ -670,21 +676,20 @@
       "implementation": "shopify-ucp",
       "protocol": "ucp",
       "url": "https://2a4397-07.myshopify.com/api/ucp/mcp",
-      "status": "probed",
-      "handshake": "legacy",
-      "protocol_version": "2025-11-25",
-      "failure": null,
-      "tools": 14,
-      "tool_definition_tokens": 44294,
-      "tool_definition_tokens_input_only": 13676,
-      "tool_surface_hash": "fd800adccf48570c",
-      "grade": "C",
-      "uncapped_grade": "B",
-      "defects": [
-        "tool_defs_over_10k",
-        "advertised_surface_over_12k",
-        "median_tool_over_500"
-      ]
+      "status": "connect_failed",
+      "handshake": "none",
+      "protocol_version": null,
+      "failure": {
+        "status": null,
+        "class": "protocol_error"
+      },
+      "tools": null,
+      "tool_definition_tokens": null,
+      "tool_definition_tokens_input_only": null,
+      "tool_surface_hash": null,
+      "grade": null,
+      "uncapped_grade": null,
+      "defects": null
     },
     {
       "id": "wix-ucp@breezecanna.com",
@@ -693,17 +698,15 @@
       "url": "https://www.wixapis.com/ecom/ucp/953daff2-25ca-4250-bda9-337ea4e9f6b6/mcp",
       "status": "probed",
       "handshake": "legacy",
-      "protocol_version": "2025-03-26",
+      "protocol_version": "2025-06-18",
       "failure": null,
-      "tools": 8,
-      "tool_definition_tokens": 1274,
-      "tool_definition_tokens_input_only": 1274,
-      "tool_surface_hash": "ebe48f59ccf39000",
+      "tools": 14,
+      "tool_definition_tokens": 4172,
+      "tool_definition_tokens_input_only": 4172,
+      "tool_surface_hash": "0a5984affeabc469",
       "grade": "B",
       "uncapped_grade": "B",
-      "defects": [
-        "untyped_params"
-      ]
+      "defects": []
     },
     {
       "id": "wix-ucp@quirkyartbylara.com",
@@ -712,17 +715,15 @@
       "url": "https://www.wixapis.com/ecom/ucp/2a70818e-ecb9-48ab-9f29-4b09bbaafe69/mcp",
       "status": "probed",
       "handshake": "legacy",
-      "protocol_version": "2025-03-26",
+      "protocol_version": "2025-06-18",
       "failure": null,
-      "tools": 8,
-      "tool_definition_tokens": 1274,
-      "tool_definition_tokens_input_only": 1274,
-      "tool_surface_hash": "ebe48f59ccf39000",
+      "tools": 14,
+      "tool_definition_tokens": 4172,
+      "tool_definition_tokens_input_only": 4172,
+      "tool_surface_hash": "0a5984affeabc469",
       "grade": "B",
       "uncapped_grade": "B",
-      "defects": [
-        "untyped_params"
-      ]
+      "defects": []
     },
     {
       "id": "wix-ucp@rallyeproductions.com",
@@ -731,17 +732,15 @@
       "url": "https://www.wixapis.com/ecom/ucp/28605a12-a0e4-44f9-b8c6-7a17d068c3f4/mcp",
       "status": "probed",
       "handshake": "legacy",
-      "protocol_version": "2025-03-26",
+      "protocol_version": "2025-06-18",
       "failure": null,
-      "tools": 8,
-      "tool_definition_tokens": 1274,
-      "tool_definition_tokens_input_only": 1274,
-      "tool_surface_hash": "ebe48f59ccf39000",
+      "tools": 14,
+      "tool_definition_tokens": 4172,
+      "tool_definition_tokens_input_only": 4172,
+      "tool_surface_hash": "0a5984affeabc469",
       "grade": "B",
       "uncapped_grade": "B",
-      "defects": [
-        "untyped_params"
-      ]
+      "defects": []
     },
     {
       "id": "bigcommerce-ucp@untilgone.com",
@@ -832,13 +831,14 @@
       "handshake": "legacy",
       "protocol_version": "2025-06-18",
       "failure": null,
-      "tools": 12,
-      "tool_definition_tokens": 3002,
-      "tool_definition_tokens_input_only": 3002,
-      "tool_surface_hash": "94eabb79e3797975",
+      "tools": 16,
+      "tool_definition_tokens": 4787,
+      "tool_definition_tokens_input_only": 4787,
+      "tool_surface_hash": "8db15298f341a097",
       "grade": "B",
       "uncapped_grade": "B",
       "defects": [
+        "params_missing_description",
         "untyped_params"
       ]
     },
@@ -851,13 +851,14 @@
       "handshake": "legacy",
       "protocol_version": "2025-06-18",
       "failure": null,
-      "tools": 12,
-      "tool_definition_tokens": 3002,
-      "tool_definition_tokens_input_only": 3002,
-      "tool_surface_hash": "94eabb79e3797975",
+      "tools": 16,
+      "tool_definition_tokens": 4787,
+      "tool_definition_tokens_input_only": 4787,
+      "tool_surface_hash": "8db15298f341a097",
       "grade": "B",
       "uncapped_grade": "B",
       "defects": [
+        "params_missing_description",
         "untyped_params"
       ]
     },
@@ -870,8 +871,8 @@
       "handshake": "none",
       "protocol_version": null,
       "failure": {
-        "status": 403,
-        "class": "auth_required"
+        "status": 429,
+        "class": "rate_limited"
       },
       "tools": null,
       "tool_definition_tokens": null,
@@ -1070,9 +1071,9 @@
       "protocol_version": "2026-07-28",
       "failure": null,
       "tools": 22,
-      "tool_definition_tokens": 5886,
-      "tool_definition_tokens_input_only": 5886,
-      "tool_surface_hash": "f4d297544e6647da",
+      "tool_definition_tokens": 5959,
+      "tool_definition_tokens_input_only": 5959,
+      "tool_surface_hash": "5f3d1a61c8657b74",
       "grade": "B",
       "uncapped_grade": "B",
       "defects": [
@@ -1110,9 +1111,9 @@
       "protocol_version": "2025-11-25",
       "failure": null,
       "tools": 6,
-      "tool_definition_tokens": 1981,
-      "tool_definition_tokens_input_only": 1981,
-      "tool_surface_hash": "61ece38ce2296a1a",
+      "tool_definition_tokens": 2008,
+      "tool_definition_tokens_input_only": 2008,
+      "tool_surface_hash": "809f42de221b460c",
       "grade": "B",
       "uncapped_grade": "B",
       "defects": [
@@ -1124,20 +1125,20 @@
       "implementation": "pap-bench:neutral-state",
       "protocol": "pap",
       "url": "https://neutral-state-jev-dub-bench.vercel.app/api/neutral-state/mcp",
-      "status": "connect_failed",
-      "handshake": "none",
-      "protocol_version": null,
-      "failure": {
-        "status": 401,
-        "class": "auth_required"
-      },
-      "tools": null,
-      "tool_definition_tokens": null,
-      "tool_definition_tokens_input_only": null,
-      "tool_surface_hash": null,
-      "grade": null,
-      "uncapped_grade": null,
-      "defects": null
+      "status": "probed",
+      "handshake": "modern",
+      "protocol_version": "2026-07-28",
+      "failure": null,
+      "tools": 11,
+      "tool_definition_tokens": 5838,
+      "tool_definition_tokens_input_only": 5025,
+      "tool_surface_hash": "e3b3c8ef992c85b8",
+      "grade": "B",
+      "uncapped_grade": "B",
+      "defects": [
+        "untyped_params",
+        "weak_namespacing"
+      ]
     },
     {
       "id": "pap@os-bench",

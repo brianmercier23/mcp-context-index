@@ -16,7 +16,14 @@ const RUBRIC = process.env.RUBRIC || 'rubric-v1.2.0.json';
 const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',').map((x) => x.trim())) : null;
 const PAUSE_MS = Number(process.env.PAUSE_MS || 1500);
 const NOTE = process.env.RUN_NOTE || null;
-const RESULTS = path.join(ROOT, 'results', 'remote-runs.jsonl');
+// RESULTS_FILE sends a run to a private log instead (the holiday 2026 weekly change checks:
+// checks/weekly-holiday-2026.jsonl). build-publication.mjs copies every .jsonl in results/ into
+// the public repo, so an override inside results/ is refused.
+const DEFAULT_RESULTS = path.join(ROOT, 'results', 'remote-runs.jsonl');
+const RESULTS = process.env.RESULTS_FILE ? path.resolve(ROOT, process.env.RESULTS_FILE) : DEFAULT_RESULTS;
+if (RESULTS !== DEFAULT_RESULTS && path.dirname(RESULTS) === path.join(ROOT, 'results')) {
+  throw new Error(`RESULTS_FILE inside results/ would be published: ${RESULTS}`);
+}
 // Self-identifying on purpose: the merchants this cohort covers are exactly the ones now asking
 // automated clients to say what they are.
 const HEADERS = { 'User-Agent': `mcp-probe/${HARNESS_VERSION} (read-only tools/list; +https://github.com/brianmercier23/mcp-context-index)` };
@@ -166,7 +173,7 @@ async function main() {
   };
 
   appendJSONL(RESULTS, [header, ...records.map((r) => ({ record_type: 'server', run_id: rid, config_hash: cfg, ...r }))]);
-  console.log(`\nappended ${records.length + 1} records to results/remote-runs.jsonl`);
+  console.log(`\nappended ${records.length + 1} records to ${path.relative(ROOT, RESULTS)}`);
   console.log(JSON.stringify({ counts: header.counts, http_failures: header.http_failures, handshakes: header.handshakes, token_spread: header.token_spread }));
 }
 

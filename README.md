@@ -29,7 +29,7 @@ The most expensive server in this cohort is 46% of that total on its own: 125,00
 
 ### Second index: commerce
 
-**[Commerce MCP, 17 implementations](index/commerce-mcp-v1.md)** · measured 2026-11-09
+**[Commerce MCP, 18 implementations](index/commerce-mcp-v1.md)** · measured 2026-12-07
 
 Online stores now publish MCP endpoints for shopping agents, through the Universal Commerce
 Protocol (UCP) and the Personal Agent Protocol (PAP). This index reads each store's manifest,
@@ -40,11 +40,11 @@ implementations do the same job.
 | | |
 |---|---|
 | Endpoints attempted | **38**, across 27 implementations (platforms, plugins and individual PAP services) |
-| Measured | **23** endpoints, 17 implementations |
+| Measured | **23** endpoints, 18 implementations |
 | Cheapest tool surface | **273** tokens |
-| Most expensive | **47,963** tokens (`shopify-ucp`) |
-| The 8 tool names Shopify and Wix share, definition size | **7.4x** without output schemas (9,495 vs 1,279); 23.2x advertised (29,733 vs 1,279), summed per tool |
-| Answering the 2026-07-28 handshake | **4** endpoints |
+| Most expensive | **48,398** tokens (`shopify-ucp`) |
+| The 14 tool names Shopify and Wix share, definition size | **3.2x** without output schemas (13,387 vs 4,183); 10.7x advertised (44,727 vs 4,183), summed per tool |
+| Answering the 2026-07-28 handshake | **5** endpoints |
 | Two full sweeps | **23 of 23** byte-identical |
 
 Stores on one platform share one tool surface, so the unit graded is the platform or plugin, and
@@ -164,14 +164,14 @@ A published index of a fast-moving registry is a photograph, and the honest thin
 it was taken and how much has moved since. So the harness also runs a metadata-only watcher —
 no installs, no execution, a few seconds — that reports which pinned versions have been passed.
 
-**86 days after this cohort was pinned, 28 of its 50
+**118 days after this cohort was pinned, 28 of its 50
 servers had published a newer version.** The largest jump since the pin is `githits`,
-51 versions (0.8.0 to 0.39.0). A further 7
+57 versions (0.8.0 to 0.42.0). A further 7
 have newer versions on npm that were already there when the cohort was pinned, and have released
 nothing since: each pin is the version the server's registry entry declared, and for
 17 of the 50 npm already had something newer
 ([METHOD.md](METHOD.md#cohort-selection)). Those are not counted as drift. Current drift report,
-checked 2026-11-05: **[index/version-drift-dev-tooling-v1.md](index/version-drift-dev-tooling-v1.md)**.
+checked 2026-12-07: **[index/version-drift-dev-tooling-v1.md](index/version-drift-dev-tooling-v1.md)**.
 
 That number is the argument for the whole approach rather than against it. Anything that scrapes
 registry listings is describing a population that has already changed; pinning the versions is
